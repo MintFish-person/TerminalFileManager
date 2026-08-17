@@ -1,0 +1,15 @@
+/home/sporpy/Projects/CSProjects/TerminalFileManager/bin/Debug/net10.0/TerminalFileManager
+/home/sporpy/Projects/CSProjects/TerminalFileManager/bin/Debug/net10.0/TerminalFileManager.deps.json
+/home/sporpy/Projects/CSProjects/TerminalFileManager/bin/Debug/net10.0/TerminalFileManager.runtimeconfig.json
+/home/sporpy/Projects/CSProjects/TerminalFileManager/bin/Debug/net10.0/TerminalFileManager.dll
+/home/sporpy/Projects/CSProjects/TerminalFileManager/bin/Debug/net10.0/TerminalFileManager.pdb
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.GeneratedMSBuildEditorConfig.editorconfig
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.AssemblyInfoInputs.cache
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.AssemblyInfo.cs
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.csproj.CoreCompileInputs.cache
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.sourcelink.json
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.dll
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/refint/TerminalFileManager.dll
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.pdb
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/TerminalFileManager.genruntimeconfig.cache
+/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/Debug/net10.0/ref/TerminalFileManager.dll
