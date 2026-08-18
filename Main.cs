@@ -1,9 +1,11 @@
 using System;
 using System.IO;
 
+using DebugTools;
+
 /*
 To-Do {
-    * Implement simple file deletion 
+    * Change the controls UI
     * Implement creating files
 }
 */
@@ -12,6 +14,10 @@ public class Main
 {
     public void Run()
     {
+        FileDebug.CreateFile("test", 5);
+
+        FileManager fileManager = new FileManager();
+
         string?[] stringFiles = Directory.GetFiles(Directory.GetCurrentDirectory())
                                          .Select(Path.GetFileName)
                                          .ToArray();
@@ -26,18 +32,18 @@ public class Main
             Console.WriteLine("       File Manager        ");
             Console.WriteLine("===========================");
 
-            DisplayList(infoFiles);
-
+            fileManager.DisplayList(infoFiles);
             Console.WriteLine("---------------------------");
 
-            System.Console.WriteLine("(D) to delete files");
-            System.Console.WriteLine("(M) to make a file");
-            System.Console.WriteLine("(Q) to quit");
+            Console.WriteLine("(D) to delete files");
+            Console.WriteLine("(M) to make a file");
+            Console.WriteLine("(Q) to quit");
 
-            System.Console.Write(": ");
+            Console.Write(": ");
             switch (Console.ReadKey(true).Key)
             {
                 case ConsoleKey.D:
+                    fileManager.DeletionMenu(infoFiles);
                     break;
                 case ConsoleKey.M:
                     break;
@@ -56,12 +62,5 @@ public class Main
         }
 
         return infoFiles;
-    }
-    private void DisplayList<T>(List<T> list)
-    {
-        for (int i = 0; i < list.Count(); i++)
-        {
-            Console.WriteLine(list[i]); 
-        }
     }
 }

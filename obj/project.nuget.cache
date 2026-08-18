@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "lBZ67/h9Vwk=",
+  "dgSpecHash": "kQYIear3Cl0=",
   "success": true,
   "projectFilePath": "/home/sporpy/Projects/CSProjects/TerminalFileManager/TerminalFileManager.csproj",
   "expectedPackageFiles": [
-    "/home/sporpy/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.10/microsoft.aspnetcore.app.ref.10.0.10.nupkg.sha512"
+    "/home/sporpy/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.11/microsoft.aspnetcore.app.ref.10.0.11.nupkg.sha512"
   ],
   "logs": []
 }
