@@ -28,38 +28,70 @@ public class FileManager
         DisplayList(fileList);
         Console.WriteLine("---------------------------");
 
-        Console.WriteLine("Write the file number, with spaces (ex: 1 2 3 4)");
-
-        Console.Write("> ");
-        string[] foo = Console.ReadLine().Split(' ');
-        int[] intItems = ConvertToInt(foo);
-
-        if (!intItems.Contains(0))
+        try
         {
-            System.Console.WriteLine("Would you like to proceed? ( Y / N )");
-            for (int i = 0; i < intItems.Length; i++)
+            Console.WriteLine("Write the file number, with spaces (ex: 1 2 3 4)");
+
+            Console.Write("> ");
+            string[] foo = Console.ReadLine().Split(' ');
+            int[] intItems = ConvertToInt(foo);
+
+            if (!intItems.Contains(0))
             {
-                Console.WriteLine(fileList[intItems[i] - 1]);
+                Console.Clear();
+
+                Console.WriteLine("Would you like to proceed? ( Y / N )");
+                for (int i = 0; i < intItems.Length; i++)
+                {
+                    Console.WriteLine(fileList[intItems[i] - 1]);
+                }
+                Console.Write("> ");
+                switch (Console.ReadKey(true).Key)
+                {
+                    case ConsoleKey.Y:
+                        DeleteFiles(intItems, fileList); 
+                        break;
+                    case ConsoleKey.Enter:
+                        DeleteFiles(intItems, fileList); 
+                        break;
+                    case ConsoleKey.N:
+                        break;
+                }
             }
-            switch (Console.ReadKey(true).Key)
-            {
-                case ConsoleKey.Y:
-                    DeleteFiles(intItems, fileList); 
-                    break;
-                case ConsoleKey.N:
-                    break;
-            }
+        }
+        catch (FormatException)
+        {
+            Console.Clear();
+
+            Console.WriteLine("ERROR: Invalid input");
+            Console.Write("Press any key to continue . . . ");
+            Console.ReadKey();
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            Console.Clear();
+
+            System.Console.WriteLine("ERROR: Input out of range");
+            Console.Write("Press any key to continue . . . ");
+            Console.ReadKey();
         }
     }
     public void MakeMenu()
     {
+        Console.Clear();
+
         Console.WriteLine("TIP: enter only 0 to exit");
         Console.WriteLine("=======================================================");
         Console.WriteLine("Make a file");
         Console.WriteLine("=======================================================");
 
         Console.Write(": ");
-        File.Create($"./{Console.ReadLine()}");
+        string userInput = Console.ReadLine();
+        
+        if (!userInput.Contains("0"))
+        {
+            File.Create($"./{userInput}");
+        }
     }
 
     private void DeleteFiles(int[] indecies, List<FileInfo> files)

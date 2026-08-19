@@ -5,7 +5,8 @@ using DebugTools;
 
 /*
 To-Do {
-    * [ NONE ]
+    * Make it so it doesn't crash if 
+      you write "Potato"
 }
 */
 
