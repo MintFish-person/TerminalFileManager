@@ -5,8 +5,7 @@ using DebugTools;
 
 /*
 To-Do {
-    * Change the controls UI
-    * Implement creating files
+    * [ NONE ]
 }
 */
 
@@ -14,30 +13,25 @@ public class Main
 {
     public void Run()
     {
-        FileDebug.CreateFile("test", 5);
-
         FileManager fileManager = new FileManager();
 
-        string?[] stringFiles = Directory.GetFiles(Directory.GetCurrentDirectory())
-                                         .Select(Path.GetFileName)
-                                         .ToArray();
-        List<FileInfo> infoFiles = GetFileInfos(stringFiles);
-
         bool isRunning = true;
-        if (isRunning)
+        while (isRunning)
         {
+            string?[] stringFiles = Directory.GetFiles(Directory.GetCurrentDirectory())
+                                            .Select(Path.GetFileName)
+                                            .ToArray();
+            List<FileInfo> infoFiles = GetFileInfos(stringFiles);
+
             Console.Clear();
 
-            Console.WriteLine("===========================");
-            Console.WriteLine("       File Manager        ");
-            Console.WriteLine("===========================");
+            Console.WriteLine("File Manager");
+            Console.WriteLine("--------------------------------------------------------");
+            Console.WriteLine("(D) to delete files | (M) to make a file | (Q) to quit");
+            Console.WriteLine("--------------------------------------------------------");
 
             fileManager.DisplayList(infoFiles);
-            Console.WriteLine("---------------------------");
-
-            Console.WriteLine("(D) to delete files");
-            Console.WriteLine("(M) to make a file");
-            Console.WriteLine("(Q) to quit");
+            Console.WriteLine("=======================================================");
 
             Console.Write(": ");
             switch (Console.ReadKey(true).Key)
@@ -46,6 +40,7 @@ public class Main
                     fileManager.DeletionMenu(infoFiles);
                     break;
                 case ConsoleKey.M:
+                    fileManager.MakeMenu();
                     break;
                 case ConsoleKey.Q:
                     isRunning = false;

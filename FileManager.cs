@@ -12,7 +12,7 @@ public class FileManager
     {
         for (int i = 0; i < list.Count(); i++)
         {
-            Console.WriteLine($"{i + 1}. {list[i]}"); 
+            Console.WriteLine($"   |   {i + 1}. {list[i]}"); 
         }
     }
     public void DeletionMenu(List<FileInfo> fileList)
@@ -21,12 +21,10 @@ public class FileManager
 
         Console.Clear();
 
-        Console.WriteLine("===========================");
-        Console.WriteLine("      Delete a file        ");
-        Console.WriteLine("===========================");
-
+        Console.WriteLine("TIP: enter only 0 to exit");
+        Console.WriteLine("=======================================================");
         Console.WriteLine("Files: ");
-        Console.WriteLine("---------------------------");
+        Console.WriteLine("=======================================================");
         DisplayList(fileList);
         Console.WriteLine("---------------------------");
 
@@ -36,19 +34,32 @@ public class FileManager
         string[] foo = Console.ReadLine().Split(' ');
         int[] intItems = ConvertToInt(foo);
 
-        System.Console.WriteLine("Would you like to proceed? ( Y / N )");
-        for (int i = 0; i < intItems.Length; i++)
+        if (!intItems.Contains(0))
         {
-            Console.WriteLine(fileList[intItems[i] - 1]);
+            System.Console.WriteLine("Would you like to proceed? ( Y / N )");
+            for (int i = 0; i < intItems.Length; i++)
+            {
+                Console.WriteLine(fileList[intItems[i] - 1]);
+            }
+            switch (Console.ReadKey(true).Key)
+            {
+                case ConsoleKey.Y:
+                    DeleteFiles(intItems, fileList); 
+                    break;
+                case ConsoleKey.N:
+                    break;
+            }
         }
-        switch (Console.ReadKey(true).Key)
-        {
-            case ConsoleKey.Y:
-                DeleteFiles(intItems, fileList); 
-                break;
-            case ConsoleKey.N:
-                break;
-        }
+    }
+    public void MakeMenu()
+    {
+        Console.WriteLine("TIP: enter only 0 to exit");
+        Console.WriteLine("=======================================================");
+        Console.WriteLine("Make a file");
+        Console.WriteLine("=======================================================");
+
+        Console.Write(": ");
+        File.Create($"./{Console.ReadLine()}");
     }
 
     private void DeleteFiles(int[] indecies, List<FileInfo> files)
@@ -67,6 +78,6 @@ public class FileManager
             intItems[i] = Convert.ToInt32(items[i]);
         }
 
-        return intItems; // PLACEHOLDER
+        return intItems;
     }
 }
