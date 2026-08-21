@@ -5,8 +5,7 @@ using DebugTools;
 
 /*
 To-Do {
-    * Make it so it doesn't crash if 
-      you write "Potato"
+    * [ NONE ]
 }
 */
 
@@ -32,9 +31,6 @@ public class Main
             Console.WriteLine("--------------------------------------------------------");
 
             fileManager.DisplayList(infoFiles);
-            Console.WriteLine("=======================================================");
-
-            Console.Write(": ");
             switch (Console.ReadKey(true).Key)
             {
                 case ConsoleKey.D:

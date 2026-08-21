@@ -17,8 +17,6 @@ public class FileManager
     }
     public void DeletionMenu(List<FileInfo> fileList)
     {
-        bool isDeleting = true;
-
         Console.Clear();
 
         Console.WriteLine("TIP: enter only 0 to exit");
