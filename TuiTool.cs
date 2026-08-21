@@ -5,57 +5,68 @@ namespace TuiTools
 {
     public class TuiComp
     {
-        public virtual void Update()
+        public virtual void Update(ref bool isRunning)
         {
             // Gets overriden
         }
     }
     public class ItemList : TuiComp
     {
-        public List<string> Items { get; set; }
-
-        public ItemList(List<string> items)
-        {
-            Items = items; 
-        }
+        public List<FileInfo> Items { get; set; } = [];
     
         public int focusedItem = 0;
-        List<int> selectedItem = [];
+        List<int> selectedItems = [];
 
-        public override void Update()
+        public override void Update(ref bool isRunning)
         {
-            Console.Clear();
-
             DisplayList();
 
-            if (Console.KeyAvailable)
+            if (focusedItem == -1)
             {
-                if (focusedItem == -1)
+                focusedItem = Items.Count() - 1;
+            }
+            else if (focusedItem > Items.Count() - 1) 
+            {
+                focusedItem = 0; 
+            }
+            else
+            {
+                switch (Console.ReadKey(true).Key)
                 {
-                    focusedItem = Items.Count() - 1;
-                }
-                else if (focusedItem > Items.Count() - 1) 
-                {
-                    focusedItem = 0; 
-                }
-                else
-                {
-                    focusedItem += InputHandler.GetDirection();
-                }
+                    case ConsoleKey.UpArrow:
+                        focusedItem -= 1;
+                        break;
+                    case ConsoleKey.DownArrow:
+                        focusedItem += 1;
+                        break;
+                    case ConsoleKey.D:
+                        FileManager.DisplayDeletePrompt(selectedItems, Items);
+                        break;
+                    case ConsoleKey.Q:
+                        isRunning = false;
+                        break;
+                    case ConsoleKey.M:
+                        System.Console.Write(": ");
 
-                if (InputHandler.GetKey(ConsoleKey.Spacebar))
-                {
-                    if (!selectedItem.Contains(focusedItem))
-                    {
-                        selectedItem.Add(focusedItem);
-                    }
-                    else
-                    {
-                        selectedItem.Remove(focusedItem);
-                    }
+                        String usrInput = Console.ReadLine();
+                        if (!string.IsNullOrWhiteSpace(usrInput))
+                        {
+                            FileManager.MakeFile(Console.ReadLine());
+                        }
+                        break;
+                    case ConsoleKey.Spacebar:
+                        if (!selectedItems.Contains(focusedItem))
+                        {
+                            selectedItems.Add(focusedItem);
+                        }
+                        else
+                        {
+                            selectedItems.Remove(focusedItem);
+                        }
+
+                        break;
                 }
             }
-
         }
 
         private void DisplayList()
@@ -64,7 +75,7 @@ namespace TuiTools
             {
                 if (focusedItem != i)
                 {
-                    if (selectedItem.Contains(i))
+                    if (selectedItems.Contains(i))
                     {
                         Console.ForegroundColor = ConsoleColor.Green;
                         Console.WriteLine(Items[i]);

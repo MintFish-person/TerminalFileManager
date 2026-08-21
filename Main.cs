@@ -1,7 +1,8 @@
 using System;
 using System.IO;
-
+using System.Threading;
 using DebugTools;
+using TuiTools;
 
 /*
 To-Do {
@@ -13,15 +14,16 @@ public class Main
 {
     public void Run()
     {
-        FileManager fileManager = new FileManager();
+        ItemList itemList = new ItemList();
 
         bool isRunning = true;
         while (isRunning)
         {
             string?[] stringFiles = Directory.GetFiles(Directory.GetCurrentDirectory())
-                                            .Select(Path.GetFileName)
-                                            .ToArray();
-            List<FileInfo> infoFiles = GetFileInfos(stringFiles);
+                                             .Select(Path.GetFileName)
+                                             .ToArray();
+            itemList.Items = GetFileInfos(stringFiles);
+
 
             Console.Clear();
 
@@ -30,19 +32,7 @@ public class Main
             Console.WriteLine("(D) to delete files | (M) to make a file | (Q) to quit");
             Console.WriteLine("--------------------------------------------------------");
 
-            fileManager.DisplayList(infoFiles);
-            switch (Console.ReadKey(true).Key)
-            {
-                case ConsoleKey.D:
-                    fileManager.DeletionMenu(infoFiles);
-                    break;
-                case ConsoleKey.M:
-                    fileManager.MakeMenu();
-                    break;
-                case ConsoleKey.Q:
-                    isRunning = false;
-                    break;
-            }
+            itemList.Update(ref isRunning);
         }
     }
     private List<FileInfo> GetFileInfos(string[] files)

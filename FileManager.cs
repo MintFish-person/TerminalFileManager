@@ -4,103 +4,42 @@ using System.IO;
 
 using DebugTools;
 
-public class FileManager
+public static class FileManager
 {
-    public List<FileInfo> Files { get ; set; } = new List<FileInfo>();
-
-    public void DisplayList(List<FileInfo> list)
+    public static void MakeFile(string fileName)
     {
-        for (int i = 0; i < list.Count(); i++)
+        File.Create($"./{fileName}");
+    }
+
+    private static void DeleteFiles(List<int> indecies, List<FileInfo> files)
+    {
+        for (int i = 0; i < indecies.Count(); i++)
         {
-            Console.WriteLine($"   |   {i + 1}. {list[i]}"); 
+            files[indecies[i]].Delete();
         }
     }
-    public void DeletionMenu(List<FileInfo> fileList)
-    {
-        Console.Clear();
-
-        Console.WriteLine("TIP: enter only 0 to exit");
-        Console.WriteLine("=======================================================");
-        Console.WriteLine("Files: ");
-        Console.WriteLine("=======================================================");
-        DisplayList(fileList);
-        Console.WriteLine("---------------------------");
-
-        try
-        {
-            Console.WriteLine("Write the file number, with spaces (ex: 1 2 3 4)");
-
-            Console.Write("> ");
-            string[] foo = Console.ReadLine().Split(' ');
-            int[] intItems = ConvertToInt(foo);
-
-            if (!intItems.Contains(0))
-            {
-                Console.Clear();
-
-                Console.WriteLine("Would you like to proceed? ( Y / N )");
-                for (int i = 0; i < intItems.Length; i++)
-                {
-                    Console.WriteLine(fileList[intItems[i] - 1]);
-                }
-                Console.Write("> ");
-                switch (Console.ReadKey(true).Key)
-                {
-                    case ConsoleKey.Y:
-                        DeleteFiles(intItems, fileList); 
-                        break;
-                    case ConsoleKey.Enter:
-                        DeleteFiles(intItems, fileList); 
-                        break;
-                    case ConsoleKey.N:
-                        break;
-                }
-            }
-        }
-        catch (FormatException)
-        {
-            Console.Clear();
-
-            Console.WriteLine("ERROR: Invalid input");
-            Console.Write("Press any key to continue . . . ");
-            Console.ReadKey();
-        }
-        catch (ArgumentOutOfRangeException)
-        {
-            Console.Clear();
-
-            System.Console.WriteLine("ERROR: Input out of range");
-            Console.Write("Press any key to continue . . . ");
-            Console.ReadKey();
-        }
-    }
-    public void MakeMenu()
+    public static void DisplayDeletePrompt(List<int> indecies, List<FileInfo> files)
     {
         Console.Clear();
 
-        Console.WriteLine("TIP: enter only 0 to exit");
-        Console.WriteLine("=======================================================");
-        Console.WriteLine("Make a file");
-        Console.WriteLine("=======================================================");
-
-        Console.Write(": ");
-        string userInput = Console.ReadLine();
-        
-        if (!userInput.Contains("0"))
+        Console.WriteLine("Do you want to delete these files ( Y / N )");
+        for (int i = 0; i < indecies.Count(); i++)
         {
-            File.Create($"./{userInput}");
+            Console.WriteLine($"\t *{files[indecies[i]]}");
+        }
+
+        Console.Write(": "); 
+        switch (Console.ReadKey(true).Key)
+        {
+            case ConsoleKey.Y:
+                DeleteFiles(indecies, files);
+                break;
+            case ConsoleKey.N:
+                break;
         }
     }
 
-    private void DeleteFiles(int[] indecies, List<FileInfo> files)
-    {
-        for (int i = 0; i < indecies.Length; i++)
-        {
-            files[indecies[i] - 1].Delete();
-        }
-    }
-
-    public int[] ConvertToInt(string[] items)
+    public static int[] ConvertToInt(string[] items)
     {
         int[] intItems = new int[items.Length];
         for (int i = 0; i < items.Length; i++)
