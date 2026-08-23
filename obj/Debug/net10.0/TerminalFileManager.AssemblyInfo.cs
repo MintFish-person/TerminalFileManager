@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TerminalFileManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2ca93d410005e193e34282519ba28d986665ae06")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6703c0c905820c6042d170c277c3590120b0c2d2")]
 [assembly: System.Reflection.AssemblyProductAttribute("TerminalFileManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TerminalFileManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

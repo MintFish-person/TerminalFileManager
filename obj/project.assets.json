@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/sporpy/Projects/CSProjects/TerminalFileManager/TerminalFileManager.csproj",
+      "projectUniqueName": "/home/sporpy/Proj/CSProj/TerminalFileManager/TerminalFileManager.csproj",
       "projectName": "TerminalFileManager",
-      "projectPath": "/home/sporpy/Projects/CSProjects/TerminalFileManager/TerminalFileManager.csproj",
+      "projectPath": "/home/sporpy/Proj/CSProj/TerminalFileManager/TerminalFileManager.csproj",
       "packagesPath": "/home/sporpy/.nuget/packages/",
-      "outputPath": "/home/sporpy/Projects/CSProjects/TerminalFileManager/obj/",
+      "outputPath": "/home/sporpy/Proj/CSProj/TerminalFileManager/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/sporpy/.nuget/NuGet/NuGet.Config"

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace TuiTools
 {
@@ -12,7 +13,7 @@ namespace TuiTools
     }
     public class ItemList : TuiComp
     {
-        public List<FileInfo> Items { get; set; } = [];
+        public FileSystemInfo[] Items { get; set; } = [];
     
         public int focusedItem = 0;
         List<int> selectedItems = [];
@@ -23,9 +24,9 @@ namespace TuiTools
 
             if (focusedItem == -1)
             {
-                focusedItem = Items.Count() - 1;
+                focusedItem = Items.Length ;
             }
-            else if (focusedItem > Items.Count() - 1) 
+            else if (focusedItem > Items.Length ) 
             {
                 focusedItem = 0; 
             }
@@ -33,14 +34,17 @@ namespace TuiTools
             {
                 switch (Console.ReadKey(true).Key)
                 {
-                    case ConsoleKey.UpArrow:
+                    case ConsoleKey.K:
                         focusedItem -= 1;
                         break;
-                    case ConsoleKey.DownArrow:
+                    case ConsoleKey.J:
                         focusedItem += 1;
                         break;
                     case ConsoleKey.D:
-                        FileManager.DisplayDeletePrompt(selectedItems, Items);
+                        if (selectedItems.Any())
+                        {
+                            FileManager.DisplayDeletePrompt(selectedItems, Items);
+                        }
                         break;
                     case ConsoleKey.Q:
                         isRunning = false;
@@ -51,7 +55,7 @@ namespace TuiTools
                         String usrInput = Console.ReadLine();
                         if (!string.IsNullOrWhiteSpace(usrInput))
                         {
-                            FileManager.MakeFile(Console.ReadLine());
+                            File.Create(usrInput);
                         }
                         break;
                     case ConsoleKey.Spacebar:
@@ -68,32 +72,22 @@ namespace TuiTools
                 }
             }
         }
-
         private void DisplayList()
         {
             for (int i = 0; i < Items.Count(); i++)
             {
-                if (focusedItem != i)
+                if (!Items[i].Name.StartsWith('.'))
                 {
-                    if (selectedItems.Contains(i))
-                    {
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        Console.WriteLine(Items[i]);
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine(Items[i]);
-                    }
-                }
-                else
-                {
-                    Console.ForegroundColor = ConsoleColor.Blue;
-                    Console.WriteLine(Items[i]);
-                    Console.ResetColor();
+                    string icon = FormattingTools.GetIcon(Items, i);
+                    FormattingTools.TextHighlight (
+                        Items, 
+                        selectedItems, 
+                        icon, 
+                        i, 
+                        focusedItem
+                    );
                 }
             }   
         }
-        
     }
 }

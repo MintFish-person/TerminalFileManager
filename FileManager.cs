@@ -8,30 +8,35 @@ public static class FileManager
 {
     public static void MakeFile(string fileName)
     {
-        File.Create($"./{fileName}");
+        File.Create($"{fileName}");
     }
 
-    private static void DeleteFiles(List<int> indecies, List<FileInfo> files)
+    private static void DeleteFiles(List<int> indecies, FileSystemInfo[] files)
     {
         for (int i = 0; i < indecies.Count(); i++)
         {
             files[indecies[i]].Delete();
         }
     }
-    public static void DisplayDeletePrompt(List<int> indecies, List<FileInfo> files)
+    public static void DisplayDeletePrompt(List<int> indecies, FileSystemInfo[] files)
     {
         Console.Clear();
 
         Console.WriteLine("Do you want to delete these files ( Y / N )");
+        Console.WriteLine("------------------------------------------------");
         for (int i = 0; i < indecies.Count(); i++)
         {
-            Console.WriteLine($"\t *{files[indecies[i]]}");
+            Console.WriteLine($"{FormattingTools.GetIcon(files, i)} {files[indecies[i]].Name}");
         }
+        Console.WriteLine("------------------------------------------------");
 
         Console.Write(": "); 
         switch (Console.ReadKey(true).Key)
         {
             case ConsoleKey.Y:
+                DeleteFiles(indecies, files);
+                break;
+            case ConsoleKey.Enter:
                 DeleteFiles(indecies, files);
                 break;
             case ConsoleKey.N:

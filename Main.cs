@@ -6,7 +6,10 @@ using TuiTools;
 
 /*
 To-Do {
-    * [ NONE ]
+    * Make it so you can go in 
+      and out of a directory
+    * Clean up the code 
+      (So it isn't as messy)
 }
 */
 
@@ -19,10 +22,10 @@ public class Main
         bool isRunning = true;
         while (isRunning)
         {
-            string?[] stringFiles = Directory.GetFiles(Directory.GetCurrentDirectory())
-                                             .Select(Path.GetFileName)
-                                             .ToArray();
-            itemList.Items = GetFileInfos(stringFiles);
+            DirectoryInfo dirInfo = new DirectoryInfo(Directory.GetCurrentDirectory());
+            FileSystemInfo[] infos = dirInfo.GetFileSystemInfos();
+
+            itemList.Items = infos;
 
 
             Console.Clear();
@@ -34,15 +37,5 @@ public class Main
 
             itemList.Update(ref isRunning);
         }
-    }
-    private List<FileInfo> GetFileInfos(string[] files)
-    {
-        List<FileInfo> infoFiles = new List<FileInfo>();
-        for (int i = 0; i < files.Length; i++)
-        {
-            infoFiles.Add(new FileInfo(files[i]));
-        }
-
-        return infoFiles;
     }
 }
