@@ -1,12 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-
 namespace TuiTools
 {
     public class TuiComp
     {
-        public virtual void Update(ref bool isRunning)
+        public virtual void Update(ref bool isRunning, ref string currDirectory)
         {
             // Gets overriden
         }
@@ -18,7 +14,7 @@ namespace TuiTools
         public int focusedItem = 0;
         List<int> selectedItems = [];
 
-        public override void Update(ref bool isRunning)
+        public override void Update(ref bool isRunning, ref string currDirectory)
         {
             DisplayList();
 
@@ -39,6 +35,15 @@ namespace TuiTools
                         break;
                     case ConsoleKey.J:
                         focusedItem += 1;
+                        break;
+                    case ConsoleKey.H:
+                        FileManager.JumpBack(ref currDirectory);
+                        break;
+                    case ConsoleKey.L:
+                        if (!File.Exists(Items[focusedItem].Name))
+                        {
+                            currDirectory += "/" + Items[focusedItem].Name;
+                        }
                         break;
                     case ConsoleKey.D:
                         if (selectedItems.Any())

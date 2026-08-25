@@ -1,13 +1,15 @@
-using System;
-using System.IO;
-using System.Threading;
 using DebugTools;
 using TuiTools;
 
 /*
+BUGS {
+    * The dotfiles are still in the 
+      FileSystemInfo[] array
+}
+*/
+
+/*
 To-Do {
-    * Make it so you can go in 
-      and out of a directory
     * Clean up the code 
       (So it isn't as messy)
 }
@@ -19,14 +21,15 @@ public class Main
     {
         ItemList itemList = new ItemList();
 
+        string currDirectory = Directory.GetCurrentDirectory();
+
         bool isRunning = true;
         while (isRunning)
         {
-            DirectoryInfo dirInfo = new DirectoryInfo(Directory.GetCurrentDirectory());
+            DirectoryInfo dirInfo = new DirectoryInfo(currDirectory);
             FileSystemInfo[] infos = dirInfo.GetFileSystemInfos();
 
             itemList.Items = infos;
-
 
             Console.Clear();
 
@@ -35,7 +38,7 @@ public class Main
             Console.WriteLine("(D) to delete files | (M) to make a file | (Q) to quit");
             Console.WriteLine("--------------------------------------------------------");
 
-            itemList.Update(ref isRunning);
+            itemList.Update(ref isRunning, ref currDirectory);
         }
     }
 }

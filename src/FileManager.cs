@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-
 using DebugTools;
 
 public static class FileManager
@@ -9,6 +5,20 @@ public static class FileManager
     public static void MakeFile(string fileName)
     {
         File.Create($"{fileName}");
+    }
+    
+    public static void JumpBack(ref string currDirectory)
+    {
+        List<string> dirChunks = GeneralTools.ArrayToList(currDirectory.Split('/'));
+        dirChunks.RemoveAt(dirChunks.Count() - 1); // Removes the last element
+        
+        string newDir = "";
+        for (int i = 0; i < dirChunks.Count(); i++)
+        {
+            newDir += "/" + dirChunks[i]; // Adds up the string, so it can be read
+        }
+
+        currDirectory = newDir;
     }
 
     private static void DeleteFiles(List<int> indecies, FileSystemInfo[] files)
@@ -31,7 +41,7 @@ public static class FileManager
         Console.WriteLine("------------------------------------------------");
 
         Console.Write(": "); 
-        switch (Console.ReadKey(true).Key)
+    switch (Console.ReadKey(true).Key)
         {
             case ConsoleKey.Y:
                 DeleteFiles(indecies, files);
